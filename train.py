@@ -117,8 +117,8 @@ for model_name, model in models.items():
   print("=" * 60)
   print(
        results_df[
-             ["Model", "Best F1 Score"
-       ].tp_string(index=False)
+             ["Model", "Best F1 Score"]
+       ].to_string(index=False)
   )
   #STEP 8: Select the best model
 best_model_name = results_df.iloc[0]["Model"]
