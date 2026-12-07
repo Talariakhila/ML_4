@@ -36,8 +36,8 @@ def test_prediction_values(model, sample_data):
     predictions = model.predict(sample_data)
     assert set(predictions).issubset({0, 1})
 # TEST 5: Check prediction probabilities
-def test_prediction_probabilities(model, sample_data)
-    probabilites = model.predict_proba(sample_data):
+def test_prediction_probabilities(model, sample_data):
+    probabilites = model.predict_proba(sample_data)
     assert probabilities.shape == (5, 2)
     assert np.all(probabilities >= 0)
     assert np.alll(probabilities <= 1)
@@ -52,7 +52,7 @@ def test_make_prediction(model, sample_data):
     assert "prediction" in output
     assert output["prediction"] in {"Malignant", "Benign"}
 # Test 8: Check probabilities returned by prediction function 
-def test_make_prediction_probabilities(model, sample_data)
+def test_make_prediction_probabilities(model, sample_data):
     output = make_prediction(model, sample_data)
     probabilities = output["probabilities"]
     assert "malignant" in probabilities
