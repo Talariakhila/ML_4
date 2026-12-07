@@ -10,17 +10,17 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
-from sklearn.metric import (
-f1_score,
-accuracy_score,
-classification_report,
-confusion_matrix
+from sklearn.metrics import (
+     f1_score,
+     accuracy_score,
+     classification_report,
+     confusion_matrix
 )
 # STEP 2: Load dataset
 data = load_breast_cancer()
-X = pd.dataFrame(
-  data.data,
-  columns=data.feature_names
+X = pd.DataFrame(
+    data.data,
+    columns=data.feature_names
 )
 y = pd.Series(data.target, name="target")
 print("Dataset shape:", X.shape)
@@ -30,25 +30,25 @@ print("\nTarget values:")
 print(y.value_counts())
 # STEP 3: Split dataset
 X_train, X_test, y_train, y_test = train_test_split(
-  X,
-  y,
-  test_size=0.20,
-  random_state=42,
-  stratify=y
+     X,
+     y,
+     test_size=0.20,
+     random_state=42,
+     stratify=y
 )
 print("\nTraining samples:", X_train.shape[0])
 print("Testing samples", X_test.shape[0])
 # Step 4: Define classifiction algorithms
 models = {
   "Logistic Regression": LogisticRegression(
-max_iter=5000
+       max_iter=5000
 ),
 "KNN": KNeighborsClassifier(),
 "Decision Tree": DecisionTreeClassifier(
-  rabdom_state=42
+     random_state=42
 ),
-"random Forest": RandomForestClassifier(
-  random_state=42
+"Random Forest": RandomForestClassifier(
+     random_state=42
 ),
 "SVM": SVC()
 }
@@ -78,7 +78,7 @@ param_grids = {
   }
 }
 #STEP 6:Run GridSearchCV for every algorithm
-result = []
+results = []
 best_models = {}
 for model_name, model in models.items():
   print("\n" + "=" * 60)
@@ -95,7 +95,7 @@ for model_name, model in models.items():
        cv=5,
        n_jobs=-1
   )
-  grid_search.fit(X_train,y_train)
+  grid_search.fit(X_train, y_train)
   best_models[model_name] = grid_search.best_estimator_
   results.append({
         "Model": model_name,
@@ -123,28 +123,28 @@ for model_name, model in models.items():
   #STEP 8: Select the best model
 best_model_name = results_df.iloc[0]["Model"]
 best_model = best_models[best_model_name]
-best_cv_f1 = results_df.iloc[0]["best F1 Score"]
+best_cv_f1 = results_df.iloc[0]["Best F1 Score"]
 print("\nBest model based on CV F1-score:")
 print(best_model_name)
 print("\nBest CV F1-score:")
-print(round(best_cv__f1,4))
+print(round(best_cv_f1, 4))
 #STEP 9: Evalute on unseen test data
-y_pred = best_model.predict(x_test)
-prinr("\n" + "="*60)
+y_pred = best_model.predict(X_test)
+print("\n" + "=" *60)
 print("FINAL MODEL EVALUATION")
 print("=" *60)
-print("Accuracy:", accuracy_score(y_test,y_pred))
+print("Accuracy:", accuracy_score(y_test, y_pred))
 print("F1 Score:", f1_score(y_test, y_pred))
 print("\nClassification Report:")
 print(
-     classfiction_report(
+     classification_report(
           y_test,
           y_pred,
           target_names=data.target_names
   )
 )
 print("\nConfusion Matrix:")
-print(confusion_matrix(y_test,y_pred))
+print(confusion_matrix(y_test, y_pred))
 #STEP 10: Save the best model
 joblib.dump(best_model, "best_model.joblib")
 print("\nBest model saved successfully!")
